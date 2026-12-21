@@ -1,13 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Política GUNDO: seguridad inmediata por Dependabot y mantenimiento rutinario agrupado con coste controlado.",
+  "description": "Política GUNDO: los avisos de seguridad abren PR en la siguiente corrida de Renovate, sin esperar la ventana semanal; el mantenimiento rutinario va agrupado y con coste controlado.",
   "extends": [
     "config:recommended",
     "group:allNonMajor",
     "schedule:weekly"
   ],
   "timezone": "America/Bogota",
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "labels": [
     "dependencies"
   ],
@@ -19,7 +21,73 @@
     "dependencyDashboardApproval": true
   },
   "vulnerabilityAlerts": {
-    "enabled": false
+    "enabled": true,
+    "addLabels": [
+      "security"
+    ],
+    "packageRules": [
+      {
+        "description": "La ruta de vulnerabilidad desagrupa por defecto (groupName null). Se reponen aquí los grupos de lockstep para que un aviso no suba un solo paquete de la familia y deje los peers rotos.",
+        "matchPackageNames": [
+          "/^@nestjs\\//"
+        ],
+        "groupName": "nestjs (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "/^@opentelemetry\\//"
+        ],
+        "groupName": "opentelemetry (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "/^@ai-sdk\\//",
+          "ai"
+        ],
+        "groupName": "ai-sdk (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "vite",
+          "/^@vitejs\\//",
+          "vitest",
+          "/^@vitest\\//"
+        ],
+        "groupName": "vite (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "i18next",
+          "/^i18next-/",
+          "react-i18next"
+        ],
+        "groupName": "i18next (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "tailwindcss",
+          "/^@tailwindcss\\//"
+        ],
+        "groupName": "tailwind (familia completa)"
+      },
+      {
+        "matchPackageNames": [
+          "/^@testing-library\\//"
+        ],
+        "groupName": "testing-library (familia completa)"
+      },
+      {
+        "description": "Un arreglo de seguridad sobre pnpm.overrides puede ensanchar el tope del override: se marca para revisarlo a mano.",
+        "matchDepTypes": [
+          "pnpm.overrides",
+          "overrides",
+          "resolutions"
+        ],
+        "addLabels": [
+          "revisar-override"
+        ]
+      }
+    ]
   },
   "lockFileMaintenance": {
     "enabled": true,
