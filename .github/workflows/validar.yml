@@ -10,7 +10,8 @@ permissions:
 
 jobs:
   validar:
-    runs-on: [self-hosted, gundo-local]
+    # Repo público: los runners self-hosted del org no aceptan repos públicos (y no deben).
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
