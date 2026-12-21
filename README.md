@@ -4,7 +4,7 @@ Este repositorio define el comportamiento común de Renovate para los repositori
 
 La política prioriza tres objetivos:
 
-- las correcciones de seguridad las gestiona Dependabot sin esperar la ventana de mantenimiento;
+- los avisos de seguridad abren PR en la siguiente corrida de Renovate, sin esperar la ventana semanal ni los 3 días de `minimumReleaseAge`, y sin mergear solos. Conservan los grupos de lockstep (NestJS, OpenTelemetry, Vite…) para no romper peers, y `scripts/comprobar-politica.mjs` lo comprueba en CI;
 - las actualizaciones rutinarias se agrupan y se ejecutan una vez por semana;
 - los cambios mayores requieren aprobación explícita desde el Dependency Dashboard.
 
